@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #141e30;
+      color: white;
+      padding-top: 100px;
+    }
+
+    .box {
+      background: #1e2a38;
+      padding: 25px;
+      width: 300px;
+      margin: auto;
+      border-radius: 10px;
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 5px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px;
+      width: 95%;
+      cursor: pointer;
+      background: #00c6ff;
+      border: none;
+      color: black;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>🔐 Login</h2>
+
+  <input type="text" id="username" placeholder="Username">
+  <input type="password" id="password" placeholder="Password">
+
+  <button onclick="login()">Login</button>
+</div>
+
+<script>
+function login() {
+  let username = document.getElementById("username").value;
+  let password = document.getElementById("password").value;
+
+  if (username === "" || password === "") {
+    alert("Enter all details ❌");
+    return;
+  }
+
+  // Save login status
+  localStorage.setItem("loggedIn", "true");
+  localStorage.setItem("user", username);
+
+  // Redirect to next page
+  window.location.href = "home.html";
+}
+</script>
+
+</body>
+</html>
